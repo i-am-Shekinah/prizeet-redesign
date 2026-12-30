@@ -6,12 +6,13 @@ Redesign of the [Prizeet](https://www.prizeet.com) landing page with a focus on 
 
 ## 🔧 Tech Stack
 
-- **Framework**: [Next.js](https://nextjs.org/) (App Router, TypeScript)
-- **Styling**: [Tailwind CSS](https://tailwindcss.com/)
-- **UI Components**: [shadcn/ui](https://ui.shadcn.com/) (minimal usage for layout and buttons)
-- **Testing**: [Jest](https://jestjs.io/), [React Testing Library](https://testing-library.com/)
-- **Deployment**: [Vercel](https://vercel.com/) (optional)
-- **Linting/Formatting**: ESLint, Prettier
+- **Framework**: [React 19](https://react.dev/) + [TypeScript](https://www.typescriptlang.org/) + [Vite 7](https://vite.dev/)
+- **Routing**: [React Router DOM 7](https://reactrouter.com/)
+- **Styling**: [Tailwind CSS v3](https://tailwindcss.com/) + [DaisyUI](https://daisyui.com/)
+- **UI Primitives & Icons**: Radix Slot, `class-variance-authority`, Lucide React, React Icons
+- **Animations**: [AOS](https://michalsnik.github.io/aos/) (Animate On Scroll)
+- **Deployment**: [Vercel](https://vercel.com/)
+- **Linting**: ESLint
 
 ## 🚀 How to Run Locally
 
@@ -34,15 +35,16 @@ npm install
 npm run dev
 ```
 
-Open your browser at `http://localhost:3000`
+Open your browser at `http://localhost:5173`
 
-## ✅ How to Run Tests
+## ✅ Verification
 
 ```bash
-npm run test
+npm run lint
+npm run build
 ```
 
-> Unit/integration tests are located in `src/tests/`
+> Note: This repository currently has no automated test suite configured.
 
 ## 📱 Responsiveness
 
@@ -62,7 +64,7 @@ npm run test
 
 - Static content placeholders for scalability
 
-- Modern animations (Framer Motion)
+- Modern scroll animations (AOS)
 
 - Component-based architecture
 
@@ -117,11 +119,13 @@ npm run test
 
 ```
 src/
-├── app/              ← main entry page
-├── components/       ← UI sections (Hero, Header, etc.)
-├── tests/            ← unit/integration tests
-├── styles/           ← Tailwind config & globals
-├── lib/              ← helpers/utilities
+├── assets/           ← images, logo, and product assets
+├── components/
+│   ├── layouts/      ← Navbar and Footer
+│   ├── sections/     ← Hero, WhatWeOffer, LatestSmartphones, TailoredExperiences, FAQs
+│   └── ui/           ← reusable UI primitives (Accordion, BackToTop, ProductCard, button, etc.)
+├── lib/              ← utility helpers
+└── pages/            ← Home page
 ```
 
 ## 📷 Deliverables
